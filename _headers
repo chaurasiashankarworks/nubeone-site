@@ -1,0 +1,22 @@
+# Security and caching headers for Cloudflare Pages and Netlify (both read this file).
+# The main Content-Security-Policy (script and style hashes) is a <meta> tag that Astro writes
+# into every page. A <meta> CSP cannot carry frame-ancestors, so it is set here.
+# Hosts that cannot set headers (GitHub Pages): see docs/DEPLOY.md.
+
+/*
+  Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cross-Origin-Opener-Policy: same-origin
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/og/*
+  Cache-Control: public, max-age=86400
+
+/media/*
+  Cache-Control: public, max-age=604800
